@@ -123,21 +123,22 @@ function initEventListeners() {
             const idsArray = Array.from(selectedDiseasesID);
 
             try {
-                // // 버튼을 누르는 순간 HTML 메타 태그에서 안전하게 CSRF 토큰을 읽어옵니다.
-                // const tokenMeta = document.querySelector("meta[name='_csrf']");
-                // const headerMeta = document.querySelector("meta[name='_csrf_header']");
-                //
-                // const headers = { 'Content-Type': 'application/json' };
-                // if (tokenMeta && headerMeta) {
-                //     headers[headerMeta.getAttribute("content")] = tokenMeta.getAttribute("content");
-                // }
+                const tokenMeta = document.querySelector('meta[name="_csrf"]');
+                const headerMeta = document.querySelector('meta[name="_csrf_header"]');
+
+                const headers = {
+                    'Content-Type': 'application/json'
+                };
+
+                if (tokenMeta && headerMeta) {
+                    headers[headerMeta.getAttribute('content')] =
+                        tokenMeta.getAttribute('content');
+                }
 
                 // 서버의 /api/my-diseases 엔드포인트로 POST 요청 전송
                 const response = await fetch('/api/my-diseases', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: headers,
                     body: JSON.stringify({
                         diseaseIds: idsArray // DiseaseSaveRequest DTO 구조에 맞춤
                     })
