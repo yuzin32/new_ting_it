@@ -8,7 +8,11 @@ body.login-page {
     color: var(--text-main);
     flex-wrap: wrap;
 }
-
+.login-error {
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 10px;
+}
 .login-container {
     width: 100%;
     max-width: 480px;

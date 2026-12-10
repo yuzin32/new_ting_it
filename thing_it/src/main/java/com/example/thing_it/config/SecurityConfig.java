@@ -3,7 +3,9 @@ package com.example.thing_it.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -29,8 +31,30 @@ public class SecurityConfig {
                 .usernameParameter("userid")
                 .passwordParameter("password")
                 .defaultSuccessUrl("/", true)
-                .failureUrl("/login?error")
+                // 로그인 실패 처리
+                    .failureHandler((request, response, exception) -> {
+                        String errorMessage ="사용자가 없거나 비밀번호가 틀렸습니다.";
+                        /*오류 파악후 오류문구 구분해서 띄우기
+                        Throwable cause = exception;
+                        // 예외 내부 원인 확인
+                        while (cause.getCause() != null) {
+                            cause = cause.getCause();
+                        }
+                        String errorMessage = exception.getMessage();
+
+                        if (cause instanceof UsernameNotFoundException) {
+                            errorMessage = cause.getMessage();
+                        }else if (exception instanceof BadCredentialsException) {
+                            errorMessage = "비밀번호가 일치하지 않습니다.";
+                        }*/
+
+                        request.getSession().setAttribute("loginError", errorMessage);
+
+                        response.sendRedirect("/login?error");
+                    })
                 .permitAll()
+
+
         )
                 .logout(logout -> logout
                         .logoutUrl("/logout")

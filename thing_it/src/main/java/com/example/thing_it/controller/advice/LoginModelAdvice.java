@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 
 @ControllerAdvice
 public class LoginModelAdvice {
-
+//로그인 성공시 loginName 회원에 loggedIn 객체 부여
     @ModelAttribute("loggedIn")
     public boolean loggedIn(Authentication authentication) {
         return authentication != null

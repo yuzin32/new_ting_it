@@ -72,6 +72,10 @@
 - 식재료 ID를 기준으로 중복 데이터 처리
 - 복수 질병에서 공통으로 추천되는 식재료 구분
 
+### 3. 회원 가입 및 회원 전용 기능 
+-회원가입 , 로그인 , 회원정보 변경 기능 
+-내질병 저장, 지속해서 사이트를 이용하며 저장된 정보를 볼수있는기능
+
 ## 🔌 API 명세
 
 | Method | Endpoint | 설명 |
@@ -139,7 +143,7 @@ MainController에서 질병을 조회해서 식재료 추천 화면인 `food.htm
 회원가입 폼에서 전송한 정보를 `SignupRequest` 객체로 전달받아 `MemberService`에서 회원가입을 처리합니다. 처리 결과에 따라 로그인 화면으로 이동하거나, 입력값과 오류 메시지를 유지한 채 회원가입 화면을 다시 표시합니다.
 
 ## 🗄️ 데이터베이스
-<img width="883" height="667" alt="DB" src="https://github.com/user-attachments/assets/5b96e19a-d943-48b9-afe6-42c07eaced50" />
+<img width="505" height="572" alt="thing_it_db" src="https://github.com/user-attachments/assets/c60721f7-51d2-494d-bd04-9c3db35a4636" />
 
 
 ## 📚 프로젝트를 통해 배운 점

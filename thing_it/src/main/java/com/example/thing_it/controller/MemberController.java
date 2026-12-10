@@ -24,28 +24,38 @@ public class MemberController {
     public String signup(@Valid @ModelAttribute("signupRequest") SignupRequest request,
                          BindingResult bindingResult,
                          Model model) {
-        //비밀번호 확인에 오류 확인
-        if (!bindingResult.hasFieldErrors("passwordConfirm")
-                && request.getPassword() != null
-                && !request.getPassword().equals(request.getPasswordConfirm())) {
-            bindingResult.rejectValue("passwordConfirm", "mismatch", "비밀번호가 일치하지 않습니다.");
-        }
 
-        //나머지 입력값오류
-        if (bindingResult.hasErrors()) {
-            bindingResult.getFieldErrors().forEach(fe -> {
-                String field = fe.getField();
-                String key = (field.equals("terms_agree") || field.equals("privacy_agree"))
-                        ? "agreeError"
-                        : field + "Error";
+        try {
+            //비밀번호 확인에 오류 확인
+            if (!bindingResult.hasFieldErrors("passwordConfirm")
+                    && request.getPassword() != null
+                    && !request.getPassword().equals(request.getPasswordConfirm())) {
+                bindingResult.rejectValue("passwordConfirm", "mismatch", "비밀번호가 일치하지 않습니다.");
+            }
 
-                if (!model.containsAttribute(key)) {      // 같은 키는 첫 메시지만 유지
-                    model.addAttribute(key, fe.getDefaultMessage());
-                }
-            });
+            //나머지 입력값오류
+            if (bindingResult.hasErrors()) {
+                bindingResult.getFieldErrors().forEach(fe -> {
+                    String field = fe.getField();
+                    String key = (field.equals("terms_agree") || field.equals("privacy_agree"))
+                            ? "agreeError"
+                            : field + "Error";
+
+                    if (!model.containsAttribute(key)) {      // 같은 키는 첫 메시지만 유지
+                        model.addAttribute(key, fe.getDefaultMessage());
+                    }
+                });
+                return "signup";
+            }
+            memberService.signup(request);
+            return "redirect:/login";
+        } catch (IllegalArgumentException e) {
+
+            // 이메일 중복 오류 메시지 전달
+            model.addAttribute("errorMessage", e.getMessage());
             return "signup";
         }
-        memberService.signup(request);
-        return "redirect:/login";
+
+
     }
 }
