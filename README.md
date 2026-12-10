@@ -143,8 +143,13 @@ MainController에서 질병을 조회해서 식재료 추천 화면인 `food.htm
 회원가입 폼에서 전송한 정보를 `SignupRequest` 객체로 전달받아 `MemberService`에서 회원가입을 처리합니다. 처리 결과에 따라 로그인 화면으로 이동하거나, 입력값과 오류 메시지를 유지한 채 회원가입 화면을 다시 표시합니다.
 
 ## 🗄️ 데이터베이스
+<<<<<<< HEAD
 <img width="505" height="572" alt="thing_it_db" src="https://github.com/user-attachments/assets/c60721f7-51d2-494d-bd04-9c3db35a4636" />
 
+=======
+<img width="883" height="667" alt="DB" src="https://github.com/user-attachments/assets/5b96e19a-d943-48b9-afe6-42c07eaced50" />
+개발중이므로 더 추가될 가능성이 있습니다. 
+>>>>>>> 77eeb9ca10205c24b2341c75ebec3247932c79b7
 
 ## 📚 프로젝트를 통해 배운 점
 
