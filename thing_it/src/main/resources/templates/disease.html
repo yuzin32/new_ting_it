@@ -1,4 +1,3 @@
-
 <th:block th:replace="~{fragments/head :: headContent}"></th:block>
 <link rel="stylesheet" href="/css/disease.css">
 </head>
@@ -26,11 +25,16 @@
 
       <div class="body-interactive-wrapper">
         <div class="body-buttons-col left-col">
-          <button class="organ-btn" data-organ="head"><i class="fa-solid fa-brain"></i><span>머리</span></button>
-          <button class="organ-btn" data-organ="lungs"><i class="fa-solid fa-lungs"></i><span>폐</span></button>
-          <button class="organ-btn" data-organ="liver"><i class="fa-solid fa-disease"></i><span>간</span></button>
-          <button class="organ-btn" data-organ="kidney"><i class="fa-solid fa-kidneys"></i><span>신장</span></button>
-          <button class="organ-btn" data-organ="joint"><i class="fa-solid fa-bone"></i><span>뼈/관절</span></button>
+          <button class="organ-btn" data-organ="head"
+                  data-desc="머리와 뇌는 인체의 중추신경계를 담당하여 인지, 기억, 감각, 운동 조절을 총괄합니다."><i class="fa-solid fa-brain"></i><span>머리</span></button>
+          <button class="organ-btn" data-organ="lungs"
+                  data-desc="폐는 호흡을 통해 산소를 받아들이고 이산화탄소를 배출하는 가스 교환 기관입니다."><i class="fa-solid fa-lungs"></i><span>폐</span></button>
+          <button class="organ-btn" data-organ="liver"
+                  data-desc="간은 우리 몸에서 해독, 영양소 대사, 담즙 생성 등 다양한 역할을 수행하는 중요한 장기입니다."><i class="fa-solid fa-disease"></i><span>간</span></button>
+          <button class="organ-btn" data-organ="kidney"
+                  data-desc="신장은 혈액 속 노폐물을 걸러내어 소변으로 배출하고 수분과 염분 균형을 조절합니다."><i class="fa-solid fa-notes-medical"></i><span>신장</span></button>
+          <button class="organ-btn" data-organ="joint"
+                  data-desc="신체의 골격을 형성하고 신체를 지지하며 관절을 통해 원활한 운동을 돕습니다."><i class="fa-solid fa-bone"></i><span>뼈/관절</span></button>
         </div>
 
         <div class="body-graphic">
@@ -38,12 +42,18 @@
         </div>
 
         <div class="body-buttons-col right-col">
-          <button class="organ-btn" data-organ="heart"><i class="fa-solid fa-heart"></i><span>심장</span></button>
-          <button class="organ-btn" data-organ="stomach"><i class="fa-solid fa-apple-whole"></i><span>위</span></button>
-          <button class="organ-btn" data-organ="intestine"><i class="fa-solid fa-disease"></i><span>장</span></button>
-          <button class="organ-btn" data-organ="women"><i class="fa-solid fa-person-dress"></i><span>여성질환</span></button>
-          <button class="organ-btn" data-organ="muscle"><i class="fa-solid fa-child"></i><span>근육</span></button>
-          <button class="organ-btn" data-organ="blood"><i class="fa-solid fa-droplet"></i><span>피</span></button>
+          <button class="organ-btn" data-organ="heart"
+                  data-desc="심장은 혈액 순환을 주도하여 온몸으로 산소와 영양소를 공급하는 펌프 역할을 합니다."><i class="fa-solid fa-heart"></i><span>심장</span></button>
+          <button class="organ-btn" data-organ="stomach"
+                  data-desc="위는 섭취한 음식물을 연동 운동과 위산 분비를 통해 소화시키는 주된 기관입니다."><i class="fa-solid fa-apple-whole"></i><span>위</span></button>
+          <button class="organ-btn" data-organ="intestine"
+                  data-desc="소장과 대장으로 구성되어 영양분 흡수와 수분 재흡수, 배설물 형성을 담당합니다."><i class="fa-solid fa-disease"></i><span>장</span></button>
+          <button class="organ-btn" data-organ="women"
+                  data-desc="여성 생식기계 및 호르몬 불균형과 관련된 다양한 건강 질환을 의미합니다."><i class="fa-solid fa-person-dress"></i><span>여성질환</span></button>
+          <button class="organ-btn" data-organ="muscle"
+                  data-desc="수축과 이완을 통해 신체 움직임을 만들고 자세 유지와 장기 보호를 담당합니다."><i class="fa-solid fa-child"></i><span>근육</span></button>
+          <button class="organ-btn" data-organ="blood"
+                  data-desc="동맥·정맥·모세혈관으로 구성되어 산소와 영양분을 전신에 공급하고 노폐물을 회수합니다."><i class="fa-solid fa-droplet"></i><span>피</span></button>
         </div>
       </div>
       <p class="body-hint"><i class="fa-solid fa-circle-info"></i> 부위를 클릭하면 관련 질병 목록이 표시됩니다.</p>
@@ -120,12 +130,28 @@
   <!-- 하단 배너: DB 연동 또는 추천 수칙 동적 가이드 -->
   <section class="bottom-banner">
     <div class="banner-title">
-      <h3 >질병을 정확히 알고 관리하면 더 건강한 삶을 만들 수 있습니다.</h3>
+      <h3>질병을 정확히 알고 관리하면 더 건강한 삶을 만들 수 있습니다.</h3>
     </div>
     <!-- JS에서 동적 렌더링 -->
     <div class="banner-features" id="banner-features"></div>
   </section>
 </main>
+
+<!-- 마이페이지 질병 등록 완료 커스텀 팝업 모달 -->
+<div id="disease-success-modal" class="custom-modal-overlay" style="display: none;">
+  <div class="custom-modal-box">
+    <div class="custom-modal-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h3 class="custom-modal-title">마이페이지의 '나의 질병'에<br>성공적으로 등록되었습니다!</h3>
+    <p class="custom-modal-desc">나의 질병 기록으로 가겠습니까?</p>
+    <div class="custom-modal-actions">
+      <button type="button" id="modal-no-btn" class="btn btn-outline">아니오</button>
+      <button type="button" id="modal-yes-btn" class="btn btn-primary">네</button>
+    </div>
+  </div>
+</div>
+
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 <script src="/js/disease.js"></script>
 </body>
